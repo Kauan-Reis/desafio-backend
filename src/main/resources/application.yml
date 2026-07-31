@@ -1,0 +1,39 @@
+quarkus:
+  application:
+    name: ${APP_NAME:medfutura-pessoas-api}
+  http:
+    port: ${SERVER_PORT:8080}
+    cors:
+      enabled: true
+      origins: "*"
+  devservices:
+    enabled: false
+
+  datasource:
+    db-kind: postgresql
+    username: ${DATASOURCE_USERNAME:medfutura_user}
+    password: ${DATASOURCE_PASSWORD:medfutura_pass}
+    jdbc:
+      url: ${DATASOURCE_JDBC_URL:jdbc:postgresql://localhost:5432/medfutura}
+      min-size: 5
+      max-size: 20
+      acquisition-timeout: 10
+
+  flyway:
+    migrate-at-start: true
+    locations: db/migration
+    schemas: ${FLYWAY_SCHEMA:medfutura}
+    baseline-on-migrate: true
+
+  hibernate-orm:
+    database:
+      default-schema: ${DB_SCHEMA:medfutura}
+    schema-management:
+      strategy: none
+    log:
+      sql: false
+
+  log:
+    level: INFO
+    category:
+      "br.com.medfutura": DEBUG
